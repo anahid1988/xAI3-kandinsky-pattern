@@ -72,27 +72,3 @@ on first use (about 5 minutes for 04).
    The challenge answer is readable in the source (`RULES.md`, `kandinsky_tools.DERIVED["mystery"]`);
    ask participants not to look, or remove the `RULES.md` section from their copy.
 
-## Open issues
-
-* **Licence.** The image repository states no licence, and the project page says "All rights reserved".
-  Images are downloaded at runtime and never committed. Ask the Human-Centered AI Lab before sharing
-  images, edited images, or models trained on them outside the session.
-* **Rules.** All rules used are confirmed (see `RULES.md`). `challenge-nr-2` and `challenge-nr-3` are
-  not used, because no source states their rules in words. Notebooks 03 and 05 also use four *derived*
-  rules that we defined over the parsed figures (`RULES.md`, "Derived patterns").
-* **twopairs:** the paper's sentence and the generator's code disagree on 72 of the 1000 true images.
-  The labels follow the code (`RULES.md`). Notebook 01 uses this as a discussion point.
-* **Weak counting and relational models.** The `two_red` (63%) and `identical_pair` (61.5%) models of
-  notebook 03 are barely above chance. Notebook 03 says so and uses it (explanations of weak models still
-  "look right"), but comparing methods on *competent* counting and relational models would need more
-  figures (they could be generated with `render_edit`) or longer training.
-* **Anchors.** `alibi` is under the Business Source License and was not used. `anchor-exp` (BSD) needs a
-  classifier over feature vectors, and our model only takes images, so it would explain a second surrogate.
-  `kandinsky_rules.empirical_anchor` runs the same precision/coverage search on real probe figures.
-* **Popper (ILP) not run.** SWI-Prolog was not available on the build machine; notebook 04 only writes the
-  Popper input files (`artifacts/popper/`), and the export is untested with Popper itself.
-* **Object LIME on challenge-1.** The library's sampling (each object hidden with probability ½) gives
-  all-zero weights on 40-object figures; notebook 03 shows this and adds a sparse variant written for the
-  session (`kandinsky_xai.object_lime_sparse`, removal probability 10%).
-* **Previous session folder.** `../02/` contains only a partial virtual environment (no `pyproject.toml`,
-  no notebooks), so the style was matched to the description in the task rather than to the files.
